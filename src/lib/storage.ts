@@ -10,8 +10,21 @@ export function loadPassport(): { passport: Passport; isSample: boolean } {
       return { passport: SAMPLE_PASSPORT, isSample: true };
     }
     const parsed = JSON.parse(raw);
-    if (parsed && parsed.profile && Array.isArray(parsed.experience)) {
-      return { passport: parsed, isSample: false };
+    if (parsed && typeof parsed === 'object') {
+      const sanitized: Passport = {
+        ...EMPTY_PASSPORT,
+        ...parsed,
+        profile: {
+          ...EMPTY_PASSPORT.profile,
+          ...(parsed.profile || {}),
+        },
+        education: Array.isArray(parsed.education) ? parsed.education : [],
+        experience: Array.isArray(parsed.experience) ? parsed.experience : [],
+        transitions: Array.isArray(parsed.transitions) ? parsed.transitions : [],
+        skills: Array.isArray(parsed.skills) ? parsed.skills : [],
+        updatedAt: parsed.updatedAt || new Date().toISOString(),
+      };
+      return { passport: sanitized, isSample: false };
     }
   } catch (err) {
     console.warn('Failed to load passport from localStorage:', err);

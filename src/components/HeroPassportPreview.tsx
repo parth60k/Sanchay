@@ -119,9 +119,9 @@ export const HeroPassportPreview: React.FC = () => {
         <div className="px-4 py-2.5 bg-subtle border-t border-line flex items-center justify-between text-[11px] text-muted">
           <span className="flex items-center gap-1">
             <Calendar className="w-3 h-3 text-faint" />
-            Zero unexplained gaps in employment
+            Relocation context clearly articulated
           </span>
-          <span className="font-mono text-[10px] text-brand font-medium">Ready to Print & Share</span>
+          <span className="font-mono text-[10px] text-brand font-medium">Portable Candidate Record</span>
         </div>
       </div>
     </div>

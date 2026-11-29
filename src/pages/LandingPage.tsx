@@ -64,7 +64,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             <div className="pt-4 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-muted border-t border-line-subtle">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-brand" />
-                <span>Zero unexplained resume gaps</span>
+                <span>Relocation context clearly articulated</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-olive" />

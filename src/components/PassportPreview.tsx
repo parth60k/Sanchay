@@ -61,7 +61,7 @@ export const PassportPreview: React.FC<PassportPreviewProps> = ({ passport }) =>
           <div className="text-right hidden sm:block">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tint border border-brand/20 text-brand text-xs font-mono font-medium">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              Verified Continuity
+              Self-Declared Record
             </span>
             <p className="text-[11px] text-muted font-mono mt-1">
               Updated: {new Date(passport.updatedAt).toLocaleDateString()}

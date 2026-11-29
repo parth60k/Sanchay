@@ -285,7 +285,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
         <PassportPreview passport={passport} />
       ) : (
         /* VIEW B: EDITOR TAB */
-        <div className="max-w-4xl mx-auto space-y-10 text-left">
+        <div className="max-w-4xl mx-auto space-y-10 text-left no-print">
           {/* SECTION 1: PERSONAL & CONTACT INFORMATION */}
           <section className="bg-surface border border-line rounded-xl p-5 sm:p-7 shadow-2xs space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-line">
@@ -659,6 +659,13 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
               <span>Preview & Print Document</span>
             </button>
           </div>
+        </div>
+      )}
+
+      {/* When in edit mode, ensure print produces the clean passport document rather than form inputs */}
+      {activeTab === 'edit' && (
+        <div className="hidden print:block">
+          <PassportPreview passport={passport} />
         </div>
       )}
     </div>

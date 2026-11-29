@@ -1,19 +1,69 @@
 import type { Experience, Transition, TimelineItem } from '../types/passport';
 
+const MONTH_MAP: Record<string, number> = {
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  sept: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
+  spring: 3,
+  summer: 6,
+  fall: 9,
+  autumn: 9,
+  winter: 12,
+};
+
 /**
- * Extracts a rough year/date comparison key from strings like:
- * "Aug 2023", "2023-08", "Summer 2022", "Mar 2020", "2016", etc.
+ * Extracts a robust numeric sort key from date strings like:
+ * "Aug 2023", "2023-08", "Present", "Summer 2022", "Mar 2020 – Dec 2022", "Sep 2019 – Feb 2020"
+ * Returns year * 100 + month (e.g., 202308). Present returns 999999.
  */
-export function parseDateToYear(dateStr?: string): number {
+export function parseDateScore(dateStr?: string): number {
   if (!dateStr) return 0;
-  if (dateStr.toLowerCase().includes('present')) {
-    return 9999;
+
+  const lower = dateStr.toLowerCase().trim();
+  if (lower.includes('present')) {
+    return 999999;
   }
-  const match = dateStr.match(/\b(19\d{2}|20\d{2})\b/);
-  if (match) {
-    return parseInt(match[1], 10);
+
+  // If a range is provided (e.g. "Sep 2019 – Feb 2020" or "Jan 2023 - Jul 2023"),
+  // split and examine the latter (end) part for chronological placement.
+  const parts = lower.split(/[–—\-\bto\b]/i).map((p) => p.trim()).filter(Boolean);
+  const target = parts.length > 1 ? parts[parts.length - 1] : parts[0] || lower;
+
+  // Extract 4-digit year from target, or fallback to the last 4-digit year in entire string
+  const targetYears = target.match(/\b(19\d{2}|20\d{2})\b/);
+  let year = 0;
+  if (targetYears) {
+    year = parseInt(targetYears[1], 10);
+  } else {
+    const allYears = lower.match(/\b(19\d{2}|20\d{2})\b/g);
+    if (allYears && allYears.length > 0) {
+      year = parseInt(allYears[allYears.length - 1], 10);
+    }
   }
-  return 0;
+
+  if (year === 0) return 0;
+
+  // Extract month
+  let month = 6; // default mid-year if month is unspecified
+  for (const [key, val] of Object.entries(MONTH_MAP)) {
+    const regex = new RegExp(`\\b${key}\\b`, 'i');
+    if (regex.test(target)) {
+      month = val;
+      break;
+    }
+  }
+
+  return year * 100 + month;
 }
 
 /**
@@ -44,10 +94,10 @@ export function buildTimeline(
     });
   });
 
-  // Sort descending by parsed year
+  // Sort descending by calculated date score
   return items.sort((a, b) => {
-    const yearA = parseDateToYear(a.dateKey);
-    const yearB = parseDateToYear(b.dateKey);
-    return yearB - yearA;
+    const scoreA = parseDateScore(a.dateKey);
+    const scoreB = parseDateScore(b.dateKey);
+    return scoreB - scoreA;
   });
 }
