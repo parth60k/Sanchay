@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FBF9F5;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F5F2EB;
+  --color-line: #E5DFD5;
+  --color-line-subtle: #EFEBE3;
+  --color-ink: #131B24;
+  --color-muted: #526071;
+  --color-faint: #8290A0;
+  
+  --color-brand: #184E55;
+  --color-brand-dark: #10373D;
+  --color-brand-tint: #E7F0F1;
+  --color-brand-light: #F2F7F8;
+
+  --color-olive: #475844;
+  --color-olive-tint: #EEF3ED;
+
+  --color-relocation: #87571E;
+  --color-relocation-tint: #FDF6EE;
+  --color-relocation-line: #ECD9C1;
+
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Custom print stylesheet */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 1.5cm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #131B24 !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .passport-document {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Prevent awkward page breaks inside cards */
+  .timeline-entry, .passport-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
