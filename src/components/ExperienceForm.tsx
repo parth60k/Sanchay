@@ -54,7 +54,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
       return;
     }
     if (!startDate.trim()) {
-      setError('Please specify a start date (e.g. "Aug 2023").');
+      setError('Please specify a start date (e.g. "03 Mar 2025").');
       return;
     }
 
@@ -95,7 +95,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
           <input
             type="text"
             required
-            placeholder="e.g. Senior Project Manager"
+            placeholder="e.g. Senior HR Operations Associate"
             value={role}
             onChange={(e) => setRole(e.target.value)}
             className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
@@ -109,7 +109,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
           <input
             type="text"
             required
-            placeholder="e.g. Apex Health Solutions"
+            placeholder="e.g. Sahyadri Workforce Systems Pvt. Ltd."
             value={organisation}
             onChange={(e) => setOrganisation(e.target.value)}
             className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
@@ -122,7 +122,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
           </label>
           <input
             type="text"
-            placeholder="e.g. Remote, or Norfolk, VA"
+            placeholder="e.g. Pune, Maharashtra, India (or Remote)"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
@@ -138,7 +138,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
               <input
                 type="text"
                 required
-                placeholder="e.g. Aug 2023"
+                placeholder="e.g. 03 Mar 2025"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
                 className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
@@ -152,7 +152,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
               <input
                 type="text"
                 disabled={isCurrent}
-                placeholder={isCurrent ? 'Present' : 'e.g. Dec 2024'}
+                placeholder={isCurrent ? 'Present' : 'e.g. 28 Feb 2020'}
                 value={isCurrent ? '' : endDate}
                 onChange={(e) => setEndDate(e.target.value)}
                 className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand disabled:opacity-50"

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { Passport, Experience, Transition, Education } from '../types/passport';
 import { loadPassport, savePassport, resetToSample, clearToBlank } from '../lib/storage';
+import { SAMPLE_PROFILES, isSamplePassportId } from '../lib/sampleData';
 import { CareerTimeline } from '../components/CareerTimeline';
 import { ExperienceForm } from '../components/ExperienceForm';
 import { RelocationForm } from '../components/RelocationForm';
@@ -26,6 +27,9 @@ interface PassportPageProps {
 
 export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) => {
   const [passport, setPassport] = useState<Passport>(() => loadPassport().passport);
+  const [selectedSampleId, setSelectedSampleId] = useState<string>(() =>
+    isSamplePassportId(passport.id) ? passport.id : SAMPLE_PROFILES[0].id
+  );
   const [activeTab, setActiveTab] = useState<'edit' | 'preview'>('edit');
   const [notification, setNotification] = useState<string | null>(null);
 
@@ -168,14 +172,24 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
   };
 
   // Reset helpers
-  const handleResetSample = () => {
-    if (window.confirm('Reset passport data back to the sample candidate (Maya Lin-Sterling)?')) {
-      const sample = resetToSample();
+  const loadSelectedSample = (targetId: string) => {
+    const targetOption = SAMPLE_PROFILES.find((s) => s.id === targetId) || SAMPLE_PROFILES[0];
+    if (
+      window.confirm(
+        `Load fictional sample profile "${targetOption.label} (${targetOption.roleTag})"? Any custom edits in the current passport will be replaced.`
+      )
+    ) {
+      const sample = resetToSample(targetOption.id);
       setPassport(sample);
+      setSelectedSampleId(sample.id);
       setEditingExperience(undefined);
       setEditingTransition(undefined);
-      showNotification('Sample candidate passport loaded.');
+      showNotification(`Loaded fictional sample: ${targetOption.label}.`);
     }
+  };
+
+  const handleResetSample = () => {
+    loadSelectedSample(selectedSampleId);
   };
 
   const handleClearBlank = () => {
@@ -206,8 +220,8 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
             </h1>
             <p className="text-xs text-muted">
               {activeTab === 'edit'
-                ? passport.id === 'passport-sample-01'
-                  ? 'Viewing fictional sample profile. Edit any field or click Clear Blank to start fresh.'
+                ? isSamplePassportId(passport.id)
+                  ? 'Viewing fictional Indian sample profile. Edit any field, switch samples, or click Clear Blank.'
                   : 'Changes are automatically saved to your browser session.'
                 : 'Formatted as a candidate document ready to print or save as PDF.'}
             </p>
@@ -253,15 +267,33 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
             </button>
           )}
 
-          {/* Data Reset Options Dropdown / Buttons */}
-          <button
-            onClick={handleResetSample}
-            title="Load sample data"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line bg-surface text-xs font-medium text-muted hover:text-brand hover:border-brand/30 transition-colors cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-brand" />
-            <span className="hidden sm:inline">Load Sample</span>
-          </button>
+          {/* Fictional Sample Profile Switcher & Reset Actions */}
+          <div className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2 py-1">
+            <Sparkles className="w-3.5 h-3.5 text-brand shrink-0" />
+            <select
+              aria-label="Select fictional sample profile"
+              value={selectedSampleId}
+              onChange={(e) => {
+                const nextId = e.target.value;
+                setSelectedSampleId(nextId);
+                loadSelectedSample(nextId);
+              }}
+              className="text-xs font-medium text-ink bg-transparent focus:outline-none cursor-pointer pr-1"
+            >
+              {SAMPLE_PROFILES.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.label} ({s.roleTag})
+                </option>
+              ))}
+            </select>
+            <button
+              onClick={handleResetSample}
+              title="Reload selected fictional sample"
+              className="px-2 py-1 rounded bg-brand-tint text-brand text-[11px] font-medium hover:bg-brand hover:text-white transition-colors cursor-pointer shrink-0"
+            >
+              Load Sample
+            </button>
+          </div>
 
           <button
             onClick={handleClearBlank}
@@ -304,7 +336,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Maya Lin-Sterling"
+                  placeholder="e.g. Ananya Sharma"
                   value={passport.profile.fullName}
                   onChange={(e) => handleProfileChange('fullName', e.target.value)}
                   className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
@@ -317,7 +349,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Senior Program Manager & Operations Lead"
+                  placeholder="e.g. HR & People Operations Professional"
                   value={passport.profile.headline}
                   onChange={(e) => handleProfileChange('headline', e.target.value)}
                   className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
@@ -326,13 +358,39 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
 
               <div>
                 <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1 font-mono">
-                  Current Location
+                  Current Location (City, State)
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Colorado Springs, CO"
+                  placeholder="e.g. Pune, Maharashtra, India"
                   value={passport.profile.currentLocation || ''}
                   onChange={(e) => handleProfileChange('currentLocation', e.target.value)}
+                  className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1 font-mono">
+                  Country
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. India"
+                  value={passport.profile.country || ''}
+                  onChange={(e) => handleProfileChange('country', e.target.value)}
+                  className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1 font-mono">
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  placeholder="e.g. +91 90000 12345"
+                  value={passport.profile.phone || ''}
+                  onChange={(e) => handleProfileChange('phone', e.target.value)}
                   className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
                 />
               </div>
@@ -343,9 +401,22 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
                 </label>
                 <input
                   type="email"
-                  placeholder="e.g. maya@example.com"
+                  placeholder="e.g. ananya.sharma@example.com"
                   value={passport.profile.email || ''}
                   onChange={(e) => handleProfileChange('email', e.target.value)}
+                  className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-ink uppercase tracking-wider mb-1 font-mono">
+                  Nationality (Optional)
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Indian"
+                  value={passport.profile.nationality || ''}
+                  onChange={(e) => handleProfileChange('nationality', e.target.value)}
                   className="w-full text-sm px-3 py-2 rounded-lg border border-line bg-canvas/30 focus:bg-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand"
                 />
               </div>
@@ -480,7 +551,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. B.A. in Communications or PMP"
+                      placeholder="e.g. Bachelor of Business Administration (BBA) or HR Analytics"
                       value={newEduQual}
                       onChange={(e) => setNewEduQual(e.target.value)}
                       className="w-full text-xs sm:text-sm px-3 py-1.5 rounded-md border border-line bg-white"
@@ -490,7 +561,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
                     <label className="block text-[11px] font-mono text-muted mb-1">Year Completed</label>
                     <input
                       type="text"
-                      placeholder="e.g. 2023"
+                      placeholder="e.g. 2018"
                       value={newEduYear}
                       onChange={(e) => setNewEduYear(e.target.value)}
                       className="w-full text-xs sm:text-sm px-3 py-1.5 rounded-md border border-line bg-white"
@@ -501,7 +572,7 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. University of California, San Diego or PMI"
+                      placeholder="e.g. Savitribai Phule Pune University, Pune"
                       value={newEduInst}
                       onChange={(e) => setNewEduInst(e.target.value)}
                       className="w-full text-xs sm:text-sm px-3 py-1.5 rounded-md border border-line bg-white"
@@ -595,13 +666,13 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
             <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
               <span className="font-mono text-[11px] text-faint uppercase mr-1">Suggestions:</span>
               {[
-                'Cross-Functional Leadership',
-                'Remote Operations',
-                'Project Management',
-                'Process Improvement',
-                'Stakeholder Relations',
-                'Workflow Automation',
-                'Budget Administration',
+                'Recruitment',
+                'HR Operations',
+                'Employee Engagement',
+                'Documentation',
+                'Microsoft Excel',
+                'People Management',
+                'Remote Collaboration',
               ].map((sug) => (
                 <button
                   key={sug}

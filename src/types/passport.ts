@@ -2,7 +2,10 @@ export interface Profile {
   fullName: string;
   headline: string;
   email?: string;
+  phone?: string;
+  nationality?: string;
   currentLocation?: string;
+  country?: string;
   summary?: string;
 }
 
@@ -18,8 +21,8 @@ export interface Experience {
   role: string;
   organisation: string;
   location?: string;
-  startDate: string; // e.g. "2023-08" or "Aug 2023"
-  endDate?: string;   // e.g. "Present" or "2024-05"
+  startDate: string; // e.g. "03 Mar 2025" or "2025-03"
+  endDate?: string;   // e.g. "Present" or "28 Feb 2020"
   description?: string;
   highlights?: string[];
 }
@@ -28,9 +31,9 @@ export interface Transition {
   id: string;
   fromLocation?: string;
   toLocation: string;
-  date: string; // e.g. "2022-06" or "Summer 2022"
+  date: string; // e.g. "15 Oct 2022 – 15 Jun 2023"
   explanation?: string;
-  activityDuringBreak?: string; // e.g., "Remote freelancing, certification, community coordination"
+  activityDuringBreak?: string;
 }
 
 export interface Passport {

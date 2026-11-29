@@ -44,7 +44,7 @@ export const RelocationForm: React.FC<RelocationFormProps> = ({
       return;
     }
     if (!date.trim()) {
-      setError('Please specify the transition timeframe (e.g. "Summer 2022" or "Jan – Jul 2023").');
+      setError('Please specify the transition timeframe (e.g. "15 Oct 2022 – 15 Jun 2023").');
       return;
     }
 
@@ -95,7 +95,7 @@ export const RelocationForm: React.FC<RelocationFormProps> = ({
           </label>
           <input
             type="text"
-            placeholder="e.g. Norfolk, VA"
+            placeholder="e.g. Pune, Maharashtra, India"
             value={fromLocation}
             onChange={(e) => setFromLocation(e.target.value)}
             className="w-full text-sm px-3 py-2 rounded-lg border border-relocation-line bg-white focus:outline-none focus:border-relocation focus:ring-1 focus:ring-relocation"
@@ -109,7 +109,7 @@ export const RelocationForm: React.FC<RelocationFormProps> = ({
           <input
             type="text"
             required
-            placeholder="e.g. Colorado Springs, CO"
+            placeholder="e.g. Bengaluru, Karnataka, India"
             value={toLocation}
             onChange={(e) => setToLocation(e.target.value)}
             className="w-full text-sm px-3 py-2 rounded-lg border border-relocation-line bg-white focus:outline-none focus:border-relocation focus:ring-1 focus:ring-relocation"
@@ -123,7 +123,7 @@ export const RelocationForm: React.FC<RelocationFormProps> = ({
           <input
             type="text"
             required
-            placeholder="e.g. Jan 2023 – Jul 2023, or Summer 2021"
+            placeholder="e.g. 15 Oct 2022 – 15 Jun 2023"
             value={date}
             onChange={(e) => setDate(e.target.value)}
             className="w-full text-sm px-3 py-2 rounded-lg border border-relocation-line bg-white focus:outline-none focus:border-relocation focus:ring-1 focus:ring-relocation"
@@ -136,7 +136,7 @@ export const RelocationForm: React.FC<RelocationFormProps> = ({
           </label>
           <textarea
             rows={2}
-            placeholder="e.g. Inter-state military family relocation across duty stations following service orders."
+            placeholder="e.g. Service-related family relocation between cities."
             value={explanation}
             onChange={(e) => setExplanation(e.target.value)}
             className="w-full text-sm px-3 py-2 rounded-lg border border-relocation-line bg-white focus:outline-none focus:border-relocation focus:ring-1 focus:ring-relocation resize-y"
@@ -149,7 +149,7 @@ export const RelocationForm: React.FC<RelocationFormProps> = ({
           </label>
           <input
             type="text"
-            placeholder="e.g. Completed PMP certification; freelance operational consulting; community advisory"
+            placeholder="e.g. Completed HR analytics certification; remote consulting; community volunteering"
             value={activityDuringBreak}
             onChange={(e) => setActivityDuringBreak(e.target.value)}
             className="w-full text-sm px-3 py-2 rounded-lg border border-relocation-line bg-white focus:outline-none focus:border-relocation focus:ring-1 focus:ring-relocation"

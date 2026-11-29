@@ -90,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             Prototype Demonstration &middot; Simulated Sample Data &middot; Built for military spouse career empowerment.
           </p>
           <p className="text-center sm:text-right">
-            Not affiliated with the Department of Defense, armed forces, or any government portal.
+            Not affiliated with or verified by the Indian Armed Forces, Ministry of Defence, or any government authority.
           </p>
         </div>
       </div>

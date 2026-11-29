@@ -4,7 +4,7 @@
 
 A frontend prototype helping military spouses preserve, connect, and communicate their professional journey when family relocations interrupt employment.
 
-> ⚠️ **Prototype Disclaimer:** This is a frontend-only prototype using **fictional sample data** stored locally in your browser. It is not a job portal, recruitment marketplace, government system, or official verification platform, and it is not affiliated with the Department of Defense or any military branch.
+> ⚠️ **Prototype Disclaimer:** This is a frontend-only prototype using **fictional sample data** stored locally in your browser. It is not a job portal, recruitment marketplace, government system, or official verification platform, and it is not affiliated with or verified by the Indian Armed Forces, Ministry of Defence, or any government authority.
 
 **Repository:** `https://github.com/parth60k/Boli-Pune-hacks.git`
 
@@ -57,7 +57,7 @@ No backend, database, authentication, or external APIs are used.
     │   └── passport.ts               # Passport, Profile, Experience, Education, Transition types
     ├── lib/
     │   ├── dateUtils.ts              # Chronological timeline merging and date-range scoring
-    │   ├── sampleData.ts             # Fictional sample profile (Maya Lin-Sterling) & blank starter
+    │   ├── sampleData.ts             # Fictional Indian sample profiles (Ananya, Riya, Meera) & blank starter
     │   └── storage.ts                # localStorage load, save, reset, and clear helpers
     ├── components/
     │   ├── Navbar.tsx                # Responsive header & mobile drawer navigation
@@ -93,7 +93,7 @@ npm run preview    # Preview production build locally (http://localhost:4173)
 ## Data Storage & Fictional Sample
 
 - **Storage key:** `career_continuity_passport_v1` in `window.localStorage`.
-- **Fictional sample:** On first load without saved data, the app loads a clearly labelled fictional profile (**Maya Lin-Sterling**), featuring 3 work experiences, 2 relocations, and a contextualized 6-month career break used to earn a PMP certification.
+- **Fictional Indian samples:** On first load without saved data, the app loads the primary fictional profile (**Ananya Sharma**, HR & People Operations in Pune, Maharashtra, India) featuring 4 work experiences, 3 family relocations across Pune, Bengaluru, and Jaipur, a contextualized career interruption (`2022–2023`), BBA + HR certifications, and transferable skills. Users can also switch between two alternate fictional Indian profiles (**Riya Verma** — Teacher / Education, and **Meera Nair** — Finance / Accounting) directly in the editor.
 - **Resetting data:** Use **Load Sample** to restore the fictional demo profile, or **Clear Blank** to start with an empty passport.
 
 ---

@@ -20,32 +20,49 @@ const MONTH_MAP: Record<string, number> = {
   winter: 12,
 };
 
+const DISPLAY_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * Formats an ISO date string into Indian-friendly DD MMM YYYY (e.g. "29 Nov 2026").
+ */
+export function formatIndianDate(iso: string): string {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return iso;
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = DISPLAY_MONTHS[d.getMonth()];
+  const year = d.getFullYear();
+  return `${day} ${month} ${year}`;
+}
+
 /**
  * Extracts a numeric sort key from date strings like:
- * "Aug 2023", "August 2023", "2023-08", "Present", "Summer 2022",
- * "Mar 2020 – Dec 2022", "Sep 2019 – Feb 2020"
- * Returns year * 100 + month (e.g., 202308). "Present" returns 999999.
+ * "03 Mar 2025", "Aug 2023", "2023-08", "Present",
+ * "15 Oct 2022 – 15 Jun 2023", "2020–2022"
+ * Returns year * 10000 + month * 100 + day (e.g., 20250303). "Present" returns 99999999.
  */
 export function parseDateScore(dateStr?: string): number {
   if (!dateStr) return 0;
 
   const lower = dateStr.toLowerCase().trim();
   if (lower.includes('present')) {
-    return 999999;
+    return 99999999;
   }
 
-  // Split range expressions (e.g. "Sep 2019 – Feb 2020", "Jan 2023 - Jul 2023", "2020 to 2022")
+  // Split range expressions (e.g. "15 Oct 2022 – 15 Jun 2023", "2020–2022", "Jan 2023 to Jul 2023")
   // without breaking ISO dates like "2023-08".
   const parts = lower
-    .split(/(?:\s*[–—]\s*|\s+-\s+|\s+\bto\b\s+)/i)
+    .split(/(?:\s*[–—]\s*|\s+-\s+|\s+\bto\b\s+|(?<=\d{4})-(?=\d{4}))/i)
     .map((p) => p.trim())
     .filter(Boolean);
   const target = parts.length > 1 ? parts[parts.length - 1] : parts[0] || lower;
 
-  // Handle ISO YYYY-MM format directly if present
-  const isoMatch = target.match(/\b(19\d{2}|20\d{2})-(0?[1-9]|1[0-2])\b/);
+  // Handle ISO YYYY-MM-DD or YYYY-MM format directly if present
+  const isoMatch = target.match(/\b(19\d{2}|20\d{2})-(0?[1-9]|1[0-2])(?:-(0?[1-9]|[12]\d|3[01]))?\b/);
   if (isoMatch) {
-    return parseInt(isoMatch[1], 10) * 100 + parseInt(isoMatch[2], 10);
+    const y = parseInt(isoMatch[1], 10);
+    const m = parseInt(isoMatch[2], 10);
+    const d = isoMatch[3] ? parseInt(isoMatch[3], 10) : 15;
+    return y * 10000 + m * 100 + d;
   }
 
   // Extract 4-digit year from target, or fallback to the last 4-digit year in entire string
@@ -72,7 +89,12 @@ export function parseDateScore(dateStr?: string): number {
     }
   }
 
-  return year * 100 + month;
+  // Extract 1-2 digit day after stripping out 4-digit years
+  const targetWithoutYears = target.replace(/\b(19\d{2}|20\d{2})\b/g, '');
+  const dayMatch = targetWithoutYears.match(/\b(0?[1-9]|[12]\d|3[01])\b/);
+  const day = dayMatch ? parseInt(dayMatch[1], 10) : 15;
+
+  return year * 10000 + month * 100 + day;
 }
 
 /**

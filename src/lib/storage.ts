@@ -1,5 +1,5 @@
 import type { Passport } from '../types/passport';
-import { SAMPLE_PASSPORT, EMPTY_PASSPORT } from './sampleData';
+import { SAMPLE_PASSPORT, SAMPLE_PROFILES, EMPTY_PASSPORT } from './sampleData';
 
 export const STORAGE_KEY = 'career_continuity_passport_v1';
 
@@ -11,6 +11,11 @@ export function loadPassport(): { passport: Passport; isSample: boolean } {
     }
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === 'object') {
+      // Replace legacy pre-localization sample ID so India-first default loads cleanly
+      if (parsed.id === 'passport-sample-01') {
+        return { passport: SAMPLE_PASSPORT, isSample: true };
+      }
+
       const sanitized: Passport = {
         ...EMPTY_PASSPORT,
         ...parsed,
@@ -46,8 +51,20 @@ export function savePassport(passport: Passport): boolean {
   }
 }
 
-export function resetToSample(): Passport {
-  const sample = { ...SAMPLE_PASSPORT, updatedAt: new Date().toISOString() };
+export function resetToSample(sampleId?: string): Passport {
+  const found = sampleId
+    ? SAMPLE_PROFILES.find((s) => s.id === sampleId)?.passport
+    : undefined;
+  const base = found || SAMPLE_PASSPORT;
+  const sample: Passport = {
+    ...base,
+    profile: { ...base.profile },
+    education: [...base.education],
+    experience: [...base.experience],
+    transitions: [...base.transitions],
+    skills: [...base.skills],
+    updatedAt: new Date().toISOString(),
+  };
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
   } catch (err) {
@@ -57,9 +74,10 @@ export function resetToSample(): Passport {
 }
 
 export function clearToBlank(): Passport {
-  const blank = {
+  const blank: Passport = {
     ...EMPTY_PASSPORT,
-    id: `passport-${Date.now()}`,
+    profile: { ...EMPTY_PASSPORT.profile },
+    id: `passport-user-${Date.now()}`,
     updatedAt: new Date().toISOString(),
   };
   try {

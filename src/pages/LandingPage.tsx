@@ -208,7 +208,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         <SectionHeading
           eyebrow="Fictional Sample"
           title="See a working career continuity timeline"
-          description="Here is a fictional example showing how a military spouse across 2 family relocations presents their cumulative experience and career break context with clarity and dignity."
+          description="Here is a fictional example showing how an Indian military spouse across 3 family relocations presents their cumulative experience, career interruption context, and transferable skills with clarity and dignity."
           centered={true}
         />
 
@@ -216,10 +216,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
           {/* Header of Sample */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-line gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-brand font-semibold">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-brand font-semibold">
                 <span>FICTIONAL SAMPLE RECORD</span>
                 <span className="text-faint">&bull;</span>
-                <span className="text-muted">COLORADO SPRINGS, CO</span>
+                <span className="text-muted">PUNE, MAHARASHTRA, INDIA</span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink mt-1">
                 {SAMPLE_PASSPORT.profile.fullName}
@@ -256,7 +256,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </div>
             <h4 className="font-serif font-semibold text-ink text-base">Operational Safety</h4>
             <p className="text-xs text-muted leading-relaxed">
-              We never ask for military units, ship deployments, or operational security details. Only city and state context.
+              We never ask for military units, ranks, base names, or operational security details. Only city, state, and country context.
             </p>
           </div>
 
