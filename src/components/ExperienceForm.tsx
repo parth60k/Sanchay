@@ -23,6 +23,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
   const [error, setError] = useState('');
 
   useEffect(() => {
+    setError('');
     if (initialData) {
       setRole(initialData.role || '');
       setOrganisation(initialData.organisation || '');

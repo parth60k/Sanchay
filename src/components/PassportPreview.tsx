@@ -45,7 +45,7 @@ export const PassportPreview: React.FC<PassportPreviewProps> = ({ passport }) =>
         {/* Document Header / Passport Badge */}
         <div className="flex items-center justify-between border-b-2 border-brand pb-6 mb-8">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-widest text-brand uppercase mb-1.5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono font-semibold tracking-widest text-brand uppercase mb-1.5">
               <span>CAREER CONTINUITY PASSPORT</span>
               <span className="text-faint">&bull;</span>
               <span>PORTABLE PROFESSIONAL RECORD</span>
@@ -70,20 +70,22 @@ export const PassportPreview: React.FC<PassportPreviewProps> = ({ passport }) =>
         </div>
 
         {/* Contact Info Row */}
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-muted pb-6 border-b border-line mb-8">
-          {profile.currentLocation && (
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-faint shrink-0" />
-              <span>Current Location: <strong className="text-ink font-medium">{profile.currentLocation}</strong></span>
-            </div>
-          )}
-          {profile.email && (
-            <div className="flex items-center gap-1.5">
-              <Mail className="w-4 h-4 text-faint shrink-0" />
-              <span>{profile.email}</span>
-            </div>
-          )}
-        </div>
+        {(profile.currentLocation || profile.email) && (
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-muted pb-6 border-b border-line mb-8">
+            {profile.currentLocation && (
+              <div className="flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-faint shrink-0" />
+                <span>Current Location: <strong className="text-ink font-medium">{profile.currentLocation}</strong></span>
+              </div>
+            )}
+            {profile.email && (
+              <div className="flex items-center gap-1.5">
+                <Mail className="w-4 h-4 text-faint shrink-0" />
+                <span>{profile.email}</span>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Executive Summary */}
         {profile.summary && (
@@ -98,7 +100,7 @@ export const PassportPreview: React.FC<PassportPreviewProps> = ({ passport }) =>
         )}
 
         {/* Unified Career & Relocation Timeline */}
-        <div className="mb-10 passport-section">
+        <div className="mb-10">
           <div className="flex items-center justify-between mb-6 pb-2 border-b border-line">
             <div>
               <h2 className="font-serif text-lg sm:text-xl font-semibold text-ink">

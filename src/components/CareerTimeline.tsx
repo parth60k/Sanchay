@@ -119,8 +119,8 @@ export const CareerTimeline: React.FC<CareerTimelineProps> = ({
 
             {/* Relocation Card */}
             <div className="bg-relocation-tint/80 border border-relocation-line rounded-lg p-4 sm:p-5 shadow-2xs">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 mb-2">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 mb-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-mono font-semibold uppercase tracking-wider text-relocation bg-white/90 px-2 py-0.5 rounded border border-relocation-line">
                     Relocation Context
                   </span>
@@ -170,7 +170,7 @@ export const CareerTimeline: React.FC<CareerTimelineProps> = ({
               )}
 
               {trans.activityDuringBreak && (
-                <div className="mt-2.5 pt-2 border-t border-relocation-line/60 flex items-start gap-1.5 text-xs text-ink/80">
+                <div className="mt-2.5 pt-2 border-t border-relocation-line/60 flex flex-col sm:flex-row sm:items-start gap-0.5 sm:gap-1.5 text-xs text-ink/80">
                   <span className="font-semibold text-relocation shrink-0">Professional Activity:</span>
                   <span>{trans.activityDuringBreak}</span>
                 </div>

@@ -5,25 +5,26 @@ import { LandingPage } from './pages/LandingPage';
 import { PassportPage } from './pages/PassportPage';
 
 export function App() {
-  const [currentView, setCurrentView] = useState<'landing' | 'passport'>('landing');
+  const [currentView, setCurrentView] = useState<'landing' | 'passport'>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#/passport' ? 'passport' : 'landing'
+  );
 
-  // Handle browser back button or hash navigation if needed
+  // Handle browser back/forward navigation
   useEffect(() => {
-    const handlePopState = () => {
-      const hash = window.location.hash;
-      if (hash === '#/passport') {
+    const handleHashOrPop = () => {
+      if (window.location.hash === '#/passport') {
         setCurrentView('passport');
       } else {
         setCurrentView('landing');
       }
     };
 
-    if (window.location.hash === '#/passport') {
-      setCurrentView('passport');
-    }
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', handleHashOrPop);
+    window.addEventListener('hashchange', handleHashOrPop);
+    return () => {
+      window.removeEventListener('popstate', handleHashOrPop);
+      window.removeEventListener('hashchange', handleHashOrPop);
+    };
   }, []);
 
   const handleNavigate = (view: 'landing' | 'passport', targetSection?: string) => {

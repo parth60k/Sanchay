@@ -80,12 +80,12 @@ export const HeroPassportPreview: React.FC = () => {
                 <Navigation className="w-2 h-2 text-relocation" />
               </div>
               <div className="bg-relocation-tint/70 p-3 rounded-lg border border-relocation-line">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-relocation font-medium text-xs">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-2">
+                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-relocation font-medium text-xs">
                     <span className="font-semibold">Relocation & Transition:</span>
                     <span>Norfolk, VA → Colorado Springs, CO</span>
                   </div>
-                  <span className="text-[10px] font-mono text-relocation font-semibold bg-white/80 px-1.5 py-0.5 rounded shrink-0">
+                  <span className="text-[10px] font-mono text-relocation font-semibold bg-white/80 px-1.5 py-0.5 rounded shrink-0 self-start">
                     Jan – Jul 2023
                   </span>
                 </div>

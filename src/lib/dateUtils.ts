@@ -10,7 +10,6 @@ const MONTH_MAP: Record<string, number> = {
   jul: 7,
   aug: 8,
   sep: 9,
-  sept: 9,
   oct: 10,
   nov: 11,
   dec: 12,
@@ -22,9 +21,10 @@ const MONTH_MAP: Record<string, number> = {
 };
 
 /**
- * Extracts a robust numeric sort key from date strings like:
- * "Aug 2023", "2023-08", "Present", "Summer 2022", "Mar 2020 – Dec 2022", "Sep 2019 – Feb 2020"
- * Returns year * 100 + month (e.g., 202308). Present returns 999999.
+ * Extracts a numeric sort key from date strings like:
+ * "Aug 2023", "August 2023", "2023-08", "Present", "Summer 2022",
+ * "Mar 2020 – Dec 2022", "Sep 2019 – Feb 2020"
+ * Returns year * 100 + month (e.g., 202308). "Present" returns 999999.
  */
 export function parseDateScore(dateStr?: string): number {
   if (!dateStr) return 0;
@@ -34,10 +34,19 @@ export function parseDateScore(dateStr?: string): number {
     return 999999;
   }
 
-  // If a range is provided (e.g. "Sep 2019 – Feb 2020" or "Jan 2023 - Jul 2023"),
-  // split and examine the latter (end) part for chronological placement.
-  const parts = lower.split(/[–—\-\bto\b]/i).map((p) => p.trim()).filter(Boolean);
+  // Split range expressions (e.g. "Sep 2019 – Feb 2020", "Jan 2023 - Jul 2023", "2020 to 2022")
+  // without breaking ISO dates like "2023-08".
+  const parts = lower
+    .split(/(?:\s*[–—]\s*|\s+-\s+|\s+\bto\b\s+)/i)
+    .map((p) => p.trim())
+    .filter(Boolean);
   const target = parts.length > 1 ? parts[parts.length - 1] : parts[0] || lower;
+
+  // Handle ISO YYYY-MM format directly if present
+  const isoMatch = target.match(/\b(19\d{2}|20\d{2})-(0?[1-9]|1[0-2])\b/);
+  if (isoMatch) {
+    return parseInt(isoMatch[1], 10) * 100 + parseInt(isoMatch[2], 10);
+  }
 
   // Extract 4-digit year from target, or fallback to the last 4-digit year in entire string
   const targetYears = target.match(/\b(19\d{2}|20\d{2})\b/);
@@ -53,10 +62,10 @@ export function parseDateScore(dateStr?: string): number {
 
   if (year === 0) return 0;
 
-  // Extract month
+  // Extract month prefix (matches "Aug", "August", "Sept", "September", etc.)
   let month = 6; // default mid-year if month is unspecified
   for (const [key, val] of Object.entries(MONTH_MAP)) {
-    const regex = new RegExp(`\\b${key}\\b`, 'i');
+    const regex = new RegExp(`\\b${key}`, 'i');
     if (regex.test(target)) {
       month = val;
       break;

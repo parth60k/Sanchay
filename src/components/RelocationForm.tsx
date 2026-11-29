@@ -21,6 +21,7 @@ export const RelocationForm: React.FC<RelocationFormProps> = ({
   const [error, setError] = useState('');
 
   useEffect(() => {
+    setError('');
     if (initialData) {
       setFromLocation(initialData.fromLocation || '');
       setToLocation(initialData.toLocation || '');

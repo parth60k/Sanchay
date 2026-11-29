@@ -542,7 +542,8 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
                       <div>
                         <h4 className="text-xs sm:text-sm font-semibold text-ink">{edu.qualification}</h4>
                         <p className="text-xs text-muted">
-                          {edu.institution} {edu.year && `&middot; ${edu.year}`}
+                          {edu.institution}
+                          {edu.year && <> &middot; {edu.year}</>}
                         </p>
                       </div>
                     </div>
