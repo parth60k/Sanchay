@@ -8,7 +8,7 @@ export const SAMPLE_PASSPORT: Passport = {
     email: 'maya.linsterling@example.com',
     currentLocation: 'Colorado Springs, CO',
     summary:
-      'Operations and program leader with 8+ years directing cross-functional initiatives across healthcare technology and educational nonprofits. Experienced in managing remote migrations, vendor partnerships, and workflow standardization across three regional family relocations. Skilled at rapidly establishing operational momentum in each new market.',
+      'Operations and program leader with 8+ years directing cross-functional initiatives across healthcare technology and educational nonprofits. Experienced in managing remote migrations, vendor partnerships, and workflow standardization across two regional family relocations. Skilled at rapidly establishing operational momentum in each new market.',
   },
   education: [
     {
@@ -63,7 +63,7 @@ export const SAMPLE_PASSPORT: Passport = {
       toLocation: 'Colorado Springs, CO',
       date: 'Jan 2023 – Jul 2023',
       explanation:
-        'Inter-state relocation following service re-assignment. Dedicated time to completed PMP certification and advised on community operations.',
+        'Planned 6-month career break during inter-state family relocation. Dedicated time to complete PMP certification and advise local nonprofits on operations.',
       activityDuringBreak: 'Completed PMP credential and volunteer operational consulting.',
     },
     {
@@ -72,7 +72,7 @@ export const SAMPLE_PASSPORT: Passport = {
       toLocation: 'Norfolk, VA',
       date: 'Sep 2019 – Feb 2020',
       explanation:
-        'Cross-country relocation transition across naval stations. Maintained remote operational support contracts for Pacific non-profit clients.',
+        'Cross-country family relocation across duty stations. Maintained remote operational support contracts for Pacific non-profit clients.',
       activityDuringBreak: 'Independent workflow consulting during household transition.',
     },
   ],

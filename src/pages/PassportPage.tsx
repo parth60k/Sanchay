@@ -206,8 +206,10 @@ export const PassportPage: React.FC<PassportPageProps> = ({ onNavigateHome }) =>
             </h1>
             <p className="text-xs text-muted">
               {activeTab === 'edit'
-                ? 'Changes are automatically saved to your browser session.'
-                : 'Formatted as an executive candidate document ready to print or save as PDF.'}
+                ? passport.id === 'passport-sample-01'
+                  ? 'Viewing fictional sample profile. Edit any field or click Clear Blank to start fresh.'
+                  : 'Changes are automatically saved to your browser session.'
+                : 'Formatted as a candidate document ready to print or save as PDF.'}
             </p>
           </div>
         </div>

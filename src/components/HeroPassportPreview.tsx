@@ -16,7 +16,7 @@ export const HeroPassportPreview: React.FC = () => {
             <span className="font-semibold text-ink">CAREER CONTINUITY PASSPORT</span>
           </div>
           <span className="bg-surface px-2 py-0.5 rounded border border-line text-[11px] text-muted">
-            PORTABLE PROFILE
+            FICTIONAL SAMPLE
           </span>
         </div>
 
@@ -42,7 +42,7 @@ export const HeroPassportPreview: React.FC = () => {
                   Colorado Springs, CO
                 </span>
                 <span className="text-faint">&bull;</span>
-                <span className="text-muted">3 Duty Station Moves</span>
+                <span className="text-muted">2 Relocations &middot; 3 Cities</span>
               </div>
             </div>
           </div>
@@ -90,7 +90,7 @@ export const HeroPassportPreview: React.FC = () => {
                   </span>
                 </div>
                 <p className="text-[11px] text-ink/80 mt-1 leading-relaxed">
-                  Family military PCS move across duty stations. Earned Project Management Professional (PMP) certification during relocation.
+                  Planned 6-month career break during family relocation. Earned Project Management Professional (PMP) certification during transition.
                 </p>
               </div>
             </div>

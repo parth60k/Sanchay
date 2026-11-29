@@ -206,9 +206,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       {/* 4. SAMPLE PASSPORT TIMELINE SHOWCASE */}
       <section id="sample-passport" className="scroll-mt-24">
         <SectionHeading
-          eyebrow="Interactive Sample"
+          eyebrow="Fictional Sample"
           title="See a working career continuity timeline"
-          description="Here is how a military spouse with 3 duty station relocations presents their cumulative experience with complete clarity and dignity."
+          description="Here is a fictional example showing how a military spouse across 2 family relocations presents their cumulative experience and career break context with clarity and dignity."
           centered={true}
         />
 
@@ -217,7 +217,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-line gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-brand font-semibold">
-                <span>SAMPLE CANDIDATE RECORD</span>
+                <span>FICTIONAL SAMPLE RECORD</span>
                 <span className="text-faint">&bull;</span>
                 <span className="text-muted">COLORADO SPRINGS, CO</span>
               </div>
